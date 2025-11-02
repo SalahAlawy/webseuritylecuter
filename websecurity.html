@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Internet Security Course – Dr. Salah Alawi Hussein Al-Sharafi</title>
+  <meta name="description" content="Internet Security: Principles of web security, common attacks and countermeasures, browser security model, web app vulnerabilities, injection, denial-of-service, TLS attacks, privacy and fingerprinting, same-origin policy, XSS, authentication, JavaScript security, emerging threats, defense-in-depth, and techniques for writing secure code." />
+  <meta name="theme-color" content="#0E4FB1" />
+  <meta name="color-scheme" content="light dark" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css?family=Source+Code+Pro:400,700&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --brand:#0E4FB1; --brand-2:#6A00FF; --brand-3:#00B8D9;
+      --text:#1b1f23; --muted:#6b7280;
+      --bg:#ffffff; --bg-alt:#f8fafc; --border:#e5e7eb;
+      --table-header:#0E4FB1; --table-header-text:#ffffff;
+      --row-alt:#f3f6fa; --row-hover:#eef5ff;
+      --link:#0E4FB1; --link-hover:#0b3f8e;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --text:#e6edf3; --muted:#9aa4b2;
+        --bg:#0d1117; --bg-alt:#0f1520; --border:#243041;
+        --table-header:#2563eb; --table-header-text:#ffffff;
+        --row-alt:#111827; --row-hover:#0f1b2d;
+        --link:#79b8ff; --link-hover:#c8e1ff;
+      }
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,"Source Code Pro",sans-serif;line-height:1.7}
+    a{color:var(--link);text-decoration:none}
+    a:hover{text-decoration:underline;color:var(--link-hover)}
+
+    /* Hero with modern gradient */
+    .hero{
+      position:relative;
+      background-image: radial-gradient(1200px 500px at 50% -10%, rgba(106,0,255,.25), transparent 60%),
+                        linear-gradient(135deg, var(--brand), var(--brand-2) 55%, var(--brand-3));
+      color:#fff;
+      padding:4rem 1rem 3rem;
+      text-align:center;
+      overflow:hidden;
+    }
+    .hero .title{font-size:2rem;margin:0 0 .5rem}
+    .hero .subtitle{margin:.25rem 0 0;font-size:1rem;opacity:.95}
+    .meta{
+      display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center;
+      color:#fff;opacity:.95;margin-top:.75rem;font-size:.95rem
+    }
+    .meta span{display:inline-flex;gap:.35rem;align-items:center}
+
+    /* Centered container and card */
+    .container{max-width:1000px;margin:0 auto;padding:1.25rem}
+    .card{
+      margin:-2rem auto 2rem;
+      background:var(--bg);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:1.25rem;
+      box-shadow:0 10px 35px rgba(0,0,0,.08);
+    }
+
+    h2{font-size:1.25rem;margin:0 0 .75rem;padding-bottom:.35rem;border-bottom:1px solid var(--border)}
+    p{margin:.5rem 0}
+
+    /* Quick links */
+    .quick-links{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}
+    .chip{border:1px solid var(--border);border-radius:999px;padding:.35rem .7rem;background:var(--bg)}
+
+    /* Table styling: accessible and responsive */
+    .table-wrap{overflow-x:auto;background:var(--bg-alt);border:1px solid var(--border);border-radius:12px;padding:.5rem}
+    table{width:100%;border-collapse:separate;border-spacing:0;min-width:760px}
+    caption{caption-side:top;text-align:left;color:var(--muted);padding:.75rem 0}
+    thead th{
+      background:var(--table-header);
+      color:var(--table-header-text);
+      text-align:left;
+      font-weight:700;
+      padding:.9rem .9rem;
+      position:sticky;top:0;z-index:1;
+    }
+    th,td{padding:.85rem .9rem;border-bottom:1px solid var(--border);vertical-align:top}
+    tbody tr:nth-of-type(even){background:var(--row-alt)}
+    tbody tr:hover{background:var(--row-hover);transition:background .2s ease}
+    .tag{display:inline-block;background:rgba(14,79,177,.1);color:var(--table-header);padding:.2rem .5rem;border-radius:999px;font-size:.8rem}
+
+    footer{margin:2rem 0 1rem;text-align:center;color:var(--muted);font-size:.95rem}
+
+    @media (max-width:720px){
+      .hero .title{font-size:1.6rem}
+      table{min-width:640px}
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero -->
+  <header class="hero" role="banner" aria-label="Page header">
+    <div class="container">
+      <h1 class="title">Internet Security Course</h1>
+      <p class="subtitle">
+        Instructor: Dr. Salah Alawi Hussein Al‑Sharafi · Vice Dean, Faculty of Computing & IT · Head, Networks & Cybersecurity Department
+      </p>
+      <div class="meta">
+        <span>📅 Date: Sunday, November 02, 2025</span>
+        <span>📍 Online course page (centered layout)</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Intro card -->
+  <section class="container card" aria-labelledby="about">
+    <h2 id="about">About the course</h2>
+    <p>
+      A practical and comprehensive introduction to web security, covering common attack classes and robust countermeasures, browser security foundations, secure coding techniques, and real‑world threats.
+    </p>
+    <div class="quick-links" aria-label="Quick links">
+      <a class="chip" href="#schedule">Lecture schedule</a>
+      <a class="chip" href="#assignments">Assignments</a>
+      <a class="chip" href="#policies">Policies</a>
+    </div>
+  </section>
+
+  <!-- Schedule table -->
+  <main class="container" id="schedule" aria-labelledby="schedule-title">
+    <h2 id="schedule-title">Lecture schedule and links</h2>
+    <div class="table-wrap" role="region" aria-label="Schedule table" tabindex="0">
+      <table aria-describedby="schedule-caption">
+        <caption id="schedule-caption">Lectures and supporting materials (accessible, responsive table)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Topic</th>
+            <th scope="col">Slides</th>
+            <th scope="col">Reading</th>
+            <th scope="col">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Sep 21</td>
+            <td>What is Web Security?</td>
+            <td><a href="https://web.stanford.edu/class/cs253/lectures/Lecture%2001.pdf" target="_blank" rel="noopener">Slides</a></td>
+            <td>
+              <span class="tag">Browser</span>
+              <span class="tag">JavaScript</span>
+            </td>
+            <td>Refresh core browser/JS concepts</td>
+          </tr>
+          <tr>
+            <td>Sep 23</td>
+            <td>DNS and HTTP</td>
+            <td><a href="https://web.stanford.edu/class/cs253/lectures/Lecture%2002.pdf" target="_blank" rel="noopener">Slides</a></td>
+            <td><span class="tag">HTTP</span></td>
+            <td>Sessions, headers, status codes</td>
+          </tr>
+          <tr>
+            <td>Sep 28</td>
+            <td>Same‑Origin Policy</td>
+            <td><a href="https://web.stanford.edu/class/cs253/lectures/Lecture%2003.pdf" target="_blank" rel="noopener">Slides</a></td>
+            <td><span class="tag">SOP</span> <span class="tag">CORS</span></td>
+            <td>Cross‑origin restrictions</td>
+          </tr>
+          <tr>
+            <td>Sep 30</td>
+            <td>Cookies and Sessions</td>
+            <td><a href="https://web.stanford.edu/class/cs253/lectures/Lecture%2004.pdf" target="_blank" rel="noopener">Slides</a></td>
+            <td><span class="tag">SameSite</span></td>
+            <td>Session security</td>
+          </tr>
+          <tr>
+            <td>Oct 05</td>
+            <td>Session Attacks & CSRF</td>
+            <td><a href="https://web.stanford.edu/class/cs253/lectures/Lecture%2005.pdf" target="_blank" rel="noopener">Slides</a></td>
+            <td><span class="tag">CSRF</span></td>
+            <td>Cross‑site request forgery defenses</td>
+          </tr>
+          <tr>
+            <td>Oct 07</td>
+            <td>Cross‑Site Scripting (XSS)</td>
+            <td><a href="https://web.stanford.edu/class/cs253/lectures/Lecture%2006.pdf" target="_blank" rel="noopener">Slides</a></td>
+            <td><span class="tag">XSS</span></td>
+            <td>Reflected vs. stored</td>
+          </tr>
+          <tr>
+            <td>Oct 12</td>
+            <td>XSS Defenses & CSP</td>
+            <td><a href="https://web.stanford.edu/class/cs253/lectures/Lecture%2007.pdf" target="_blank" rel="noopener">Slides</a></td>
+            <td><span class="tag">CSP</span></td>
+            <td>Trusted Types, sanitization</td>
+          </tr>
+          <tr>
+            <td>Oct 14</td>
+            <td>Denial‑of‑Service, Phishing</td>
+            <td><a href="https://web.stanford.edu/class/cs253/lectures/Lecture%2008.pdf" target="_blank" rel="noopener">Slides</a></td>
+            <td><span class="tag">DoS</span></td>
+            <td>Warnings and UX</td>
+          </tr>
+          <tr>
+            <td>Oct 19</td>
+            <td>Online Tracking & Fingerprinting</td>
+            <td><a href="https://web.stanford.edu/class/cs253/lectures/Lecture%2009%20-%20Online%20Tracking,%20What%20Can%20Be%20Done%20About%20it,%20and%20Who%E2%80%99s%20Doing%20it.pdf" target="_blank" rel="noopener">Slides</a></td>
+            <td><span class="tag">Privacy</span></td>
+            <td>Tracking prevention policies</td>
+          </tr>
+          <tr>
+            <td>Oct 21</td>
+            <td>Code Injection & SQLi</td>
+            <td><a href="https://web.stanford.edu/class/cs253/lectures/Lecture%2010.pdf" target="_blank" rel="noopener">Slides</a></td>
+            <td><span class="tag">Injection</span></td>
+            <td>Preventing injection classes</td>
+          </tr>
+          <tr>
+            <td>Oct 26</td>
+            <td>Server Security & Safe Coding</td>
+            <td><a href="https://web.stanford.edu/class/cs253/lectures/Lecture%2011.pdf" target="_blank" rel="noopener">Slides</a></td>
+            <td><span class="tag">Hardening</span></td>
+            <td>Secure baselines and config</td>
+          </tr>
+          <tr>
+            <td>Oct 28</td>
+            <td>HTTPS and the Lock Icon</td>
+            <td><a href="https://web.stanford.edu/class/cs253/lectures/Lecture%2012%20-%20HTTPS%20and%20the%20Lock%20Icon.pdf" target="_blank" rel="noopener">Slides</a></td>
+            <td><span class="tag">TLS</span></td>
+            <td>Trust chains, certificates</td>
+          </tr>
+          <tr>
+            <td>Nov 04</td>
+            <td>HTTPS in the Real World</td>
+            <td><a href="https://web.stanford.edu/class/cs253/lectures/Lecture%2014%20-%20HTTPS%20in%20the%20Real%20World.pdf" target="_blank" rel="noopener">Slides</a></td>
+            <td><span class="tag">PKI</span></td>
+            <td>Pinning and reporting</td>
+          </tr>
+          <tr>
+            <td>Nov 09</td>
+            <td>Authentication</td>
+            <td><a href="https://web.stanford.edu/class/cs253/lectures/Lecture%2015.pdf" target="_blank" rel="noopener">Slides</a></td>
+            <td><span class="tag">Auth</span></td>
+            <td>Password policy, MFA</td>
+          </tr>
+          <tr>
+            <td>Nov 11</td>
+            <td>WebAuthn</td>
+            <td><a href="https://web.stanford.edu/class/cs253/lectures/Lecture%2016%20-%20WebAuthn.pdf" target="_blank" rel="noopener">Slides</a></td>
+            <td><span class="tag">FIDO2</span></td>
+            <td>Security keys, authenticators</td>
+          </tr>
+          <tr>
+            <td>Nov 16</td>
+            <td>Local HTTP Server Security</td>
+            <td><a href="https://web.stanford.edu/class/cs253/lectures/Lecture%2017.pdf" target="_blank" rel="noopener">Slides</a></td>
+            <td><span class="tag">Localhost</span></td>
+            <td>Private network boundaries</td>
+          </tr>
+          <tr>
+            <td>Nov 18</td>
+            <td>Real‑World Web Security</td>
+            <td><a href="https://web.stanford.edu/class/cs253/lectures/Lecture%2018%20-%20Real-World%20Web%20Security.pdf" target="_blank" rel="noopener">Slides</a></td>
+            <td><span class="tag">Supply Chain</span></td>
+            <td>3rd‑party risk and integrity</td>
+          </tr>
+          <tr>
+            <td>Nov 30</td>
+            <td>DNS Rebinding Attacks</td>
+            <td><a href="https://web.stanford.edu/class/cs253/lectures/Lecture%2019.pdf" target="_blank" rel="noopener">Slides</a></td>
+            <td><span class="tag">DNS</span></td>
+            <td>Private Network Access</td>
+          </tr>
+          <tr>
+            <td>Dec 02</td>
+            <td>Browser Architecture & Secure Code</td>
+            <td><a href="https://web.stanford.edu/class/cs253/lectures/Lecture%2020.pdf" target="_blank" rel="noopener">Slides</a></td>
+            <td><span class="tag">Rule of 2</span></td>
+            <td>Risk‑aware design choices</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Assignments -->
+  <section class="container" id="assignments" aria-labelledby="assignments-title">
+    <h2 id="assignments-title">Assignments</h2>
+    <p>Hands‑on exercises to reinforce practical learning using open educational resources.</p>
+    <div class="quick-links">
+      <a class="chip" href="https://web.stanford.edu/class/cs253/assign0" target="_blank" rel="noopener">Assignment 0</a>
+      <a class="chip" href="https://web.stanford.edu/class/cs253/assign1" target="_blank" rel="noopener">Assignment 1</a>
+      <a class="chip" href="https://web.stanford.edu/class/cs253/assign2" target="_blank" rel="noopener">Assignment 2</a>
+      <a class="chip" href="https://web.stanford.edu/class/cs253/assign3" target="_blank" rel="noopener">Assignment 3</a>
+      <a class="chip" href="https://web.stanford.edu/class/cs253/assign4" target="_blank" rel="noopener">Assignment 4</a>
+    </div>
+  </section>
+
+  <!-- Policies -->
+  <section class="container" id="policies" aria-labelledby="policies-title">
+    <h2 id="policies-title">Policies</h2>
+    <p>Discussion is encouraged without sharing code or attack inputs; submit assignments on time; follow accessibility and semantic table best practices.</p>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>Modern, accessible, and responsive design with a centered layout and gradient hero.</p>
+    </div>
+  </footer>
+</body>
+</html>
